@@ -254,7 +254,7 @@ const SCREENS=[
    <h2>Thank you${S.name?", "+esc(S.name):""}!</h2>
    <p class="sub">This is a prototype for a test task, so no payment was taken.<br>In the real product this button would open a checkout with the terms shown above.</p>
    <div class="panel" style="font-size:13.5px;line-height:1.6">
-     <b>Your answers in this demo</b><br>Rhythm type: ${TYPES[S.type].name}<br>Plan: ${PLANS[S.plan].nm}, $${PLANS[S.plan].price}<br>Heard about us: ${esc(S.source||"skipped")}
+     <b>Your answers in this demo</b><br>Rhythm type: ${TYPES[S.type].name}<br>Plan: ${PLANS[S.plan].nm}, $${PLANS[S.plan].price}<br>Heard about us: ${esc(S.source||"skipped")}<br>Renewal reminder: ${S.remind?"on":"off"}
    </div>
    <div class="cta"><button class="btn" onclick="restart()">Start again</button></div>`}
 ];
@@ -362,6 +362,7 @@ function paywall(){
  <p class="sub">${t.em} ${t.name} rhythm · ${minText()} a day · 28-day program, then new practices every week</p>
  <div id="plans">${planHtml()}</div>
  <label class="consent"><input type="checkbox" id="agree" onchange="$('#buy').disabled=!this.checked"><span id="terms">${termsText()}</span></label>
+ <label class="consent" style="justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;color:var(--text)"><span>🔔 Remind me 2 days before each renewal</span><input type="checkbox" id="remind" onchange="S.remind=this.checked" ${S.remind?"checked":""}></label>
  <button class="btn" id="buy" disabled onclick="next()">Start my plan</button>
  <p class="legal">Cancel anytime in the app in two taps or by email. 30-day money-back guarantee.</p>
  <div class="sect"><h3>What's inside</h3><ul class="list">
