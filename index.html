@@ -20,11 +20,19 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 .logo svg{width:22px;height:22px}
 .back{background:none;border:0;color:var(--muted);font-size:22px;width:32px;height:32px;cursor:pointer;visibility:hidden}
 .back.show{visibility:visible}
-.chap{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;text-align:center;padding:2px 18px 0}
+.chap{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;padding:2px 18px 0;min-height:16px;align-items:center}
+.segs{display:flex;gap:5px;margin:8px 18px 0}
+.segs span{flex:1;height:6px;background:var(--card);border-radius:4px;overflow:hidden}
+.segs i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lav2),var(--peach));transition:width .45s}
+.segs.hide{display:none}
+.chap{display:flex;justify-content:space-between}
+.chap em{font-style:normal;color:var(--gold);text-transform:none;letter-spacing:.2px;font-size:12px}
 .bar{height:4px;background:var(--card);border-radius:4px;margin:8px 18px 0;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lav2),var(--peach));transition:width .35s}
 main{flex:1;padding:18px 18px 24px;display:flex;flex-direction:column}
-.screen{display:flex;flex-direction:column;flex:1;animation:in .3s ease}
+.screen{display:flex;flex-direction:column;flex:1;justify-content:flex-end;animation:in .3s ease}
+.screen.top{justify-content:flex-start}
+.screen>.cta{margin-top:0}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h1{font-size:25px;line-height:1.22;font-weight:700;text-align:center;margin:6px 0 8px}
 h2{font-size:21px;line-height:1.28;font-weight:650;text-align:center;margin:4px 0 6px}
@@ -42,7 +50,8 @@ h2{font-size:21px;line-height:1.28;font-weight:650;text-align:center;margin:4px 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 12px 14px;cursor:pointer;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:15px;font-weight:600}
 .tile:hover{border-color:var(--lav)}
-.tile .av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:40px}
+.tile .av{width:92px;height:92px;border-radius:50%;display:grid;place-items:end center;font-size:40px;overflow:hidden}
+.tile .av svg{display:block}
 .tile .go{width:100%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,var(--lav2),#9A6FD8);border-radius:10px;padding:9px 12px;font-size:14px}
 .scale{display:flex;gap:8px;margin-top:auto}
 .scale button{flex:1;height:54px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);color:var(--text);font-size:18px;cursor:pointer}
@@ -117,6 +126,25 @@ input.txt:focus{border-color:var(--lav)}
 details{background:var(--card);border-radius:12px;padding:13px 14px;margin-bottom:8px;font-size:14px}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted);margin-top:8px;line-height:1.5;font-size:13px}
+.timer.sticky{position:sticky;top:0;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.timer small{display:block;font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:var(--gold)}
+.off{display:inline-block;background:var(--ok);color:#10261B;font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 6px;margin-left:6px}
+.become{display:grid;grid-template-columns:1fr 26px 1fr;align-items:stretch;margin:6px 0 16px}
+.become .col{background:var(--card);border-radius:14px;padding:12px 10px;text-align:center}
+.become .col.goal{background:linear-gradient(160deg,#4B3A78,#2D2740);box-shadow:0 0 0 1.5px var(--gold) inset}
+.become .pic{width:78px;height:78px;border-radius:50%;margin:0 auto 8px;overflow:hidden;display:grid;place-items:end center}
+.become .lb{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.become .goal .lb{color:var(--gold)}
+.become ul{list-style:none;font-size:12.5px;line-height:1.45;text-align:left}
+.become li{padding-left:15px;position:relative;margin-top:3px}
+.become .col li:before{content:"•";position:absolute;left:3px;color:var(--muted)}
+.become .goal li:before{content:"✓";left:0;color:var(--ok);font-weight:800}
+.become .ar{display:grid;place-items:center;color:var(--gold);font-size:20px}
+.rate{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted);margin:-8px 0 14px}
+.rate b{color:var(--text);font-size:15px}
+.stars{color:#00B67A;letter-spacing:1px}
+.rev{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:13.5px;line-height:1.45}
+.rev .who{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:6px}
 .proto{text-align:center;font-size:10.5px;color:#6f6884;padding:0 0 12px}
 </style>
 </head>
@@ -128,14 +156,14 @@ details p{color:var(--muted);margin-top:8px;line-height:1.5;font-size:13px}
     <span style="width:32px"></span>
   </header>
   <div class="chap" id="chap"></div>
-  <div class="bar"><i id="bar"></i></div>
+  <div class="segs" id="segs"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
   <main id="main"></main>
   <div class="proto">Prototype for a test task · no payment is taken</div>
 </div>
 
 <script>
 /* ---------- state ---------- */
-const S={answers:{},name:"",email:"",source:"",type:null,plan:"3m"};
+const S={answers:{},name:"",email:"",source:"",type:null,plan:"3m",paid:null,remind:false};
 let idx=0; const hist=[];
 const $=s=>document.querySelector(s);
 const main=$("#main");
@@ -151,17 +179,16 @@ const TYPES={
 /* ---------- screens ---------- */
 const CH={you:"About you",days:"Your days",rhythm:"Your rhythm",plan:"Your plan"};
 const SCREENS=[
- {id:"gender",ch:"",render:()=>`
+ {id:"gender",ch:CH.you,render:()=>`
    <div class="center"><span class="tag">✦ 2-minute quiz</span></div>
    <h1>Not feeling like yourself lately? <span class="hl">Find your midlife rhythm</span></h1>
    <p class="sub">Answer a few questions to get a 28-day plan of short Eastern practices matched to your type</p>
    <div class="grid2">
-     ${tile("Woman","🌸","#4A3570","g","f")}${tile("Man","🌿","#2F4A45","g","m")}
-   </div>
-   <p class="legal">By choosing an option you agree to our <a href="#" onclick="return false">Terms</a> and <a href="#" onclick="return false">Privacy Policy</a>. Not medical advice.</p>`},
+     ${tile("Woman",avatar("f",4,"calm"),"#4A3570","g","f")}${tile("Man",avatar("m",4,"calm"),"#2F4A45","g","m")}
+   </div>`},
  {id:"age",ch:CH.you,render:()=>`
-   <h2>What's your age?</h2><p class="sub">We only use it to personalize your plan</p>
-   <div class="grid2">${["Under 35","35-44","45-54","55+"].map((a,i)=>tile(a,["🌱","🌷","🌻","🍂"][i],["#2F4A45","#4A3570","#5A4630","#4A3046"][i],"age",a)).join("")}</div>`},
+   <h2>What's your <span class="hl">age</span>?</h2><p class="sub">We only use it to personalize your plan</p>
+   <div class="grid2">${AGES.map((a,i)=>tile(a,avatar(S.answers.g||"f",i,"calm"),["#2F4A45","#4A3570","#5A4630","#4A3046"][i],"age",a)).join("")}</div>`},
  {id:"proof",ch:CH.you,render:()=>`
    <div class="illu">${blob(150)}</div>
    <h1><span class="hl">You're not alone</span></h1>
@@ -169,12 +196,12 @@ const SCREENS=[
    <p class="sub" style="margin-top:12px">of women aged 35-55 say they don't feel like themselves at least half of the time</p>
    <p class="note center">Women Living Better survey, journal Menopause, n&gt;1,300</p>
    ${cta("Continue")}`},
- q("wake",CH.days,"How do you feel when you wake up?","Mornings tell a lot about your rhythm",[["😩","Tired or heavy","e"],["😬","Rested, but tense","a"],["⚡","Wired, then I crash","f"],["😊","Fresh and ready",""]]),
- q("dip",CH.days,"When does your energy drop the most?","Pick the closest",[["☀️","Mid-morning","e"],["🍽️","After lunch","e"],["🌇","Late afternoon","a"],["🌙","In the evening, then I can't sleep","f"],["➖","It's fairly steady",""]]),
- qm("sleep",CH.days,"How has your sleep been lately?","Choose all that apply",[["🌀","Hard to fall asleep","a"],["⏰","Waking up at 3-4 am","f"],["🔥","Waking up hot","f"],["🍃","Light, restless sleep","a"],["🪫","Tired even after a full night","e"],["😴","I sleep well",""]]),
- q("fog",CH.days,"How often does your mind feel foggy?","Forgetting words, losing focus, slower thinking",[["☁️","Most days","a"],["🌤️","Sometimes",""],["☀️","Rarely",""]]),
+ q("wake",CH.days,"How do you feel when you <span class=hl>wake up</span>?","Mornings tell a lot about your rhythm",[["😩","Tired or heavy","e"],["😬","Rested, but tense","a"],["⚡","Wired, then I crash","f"],["😊","Fresh and ready",""]]),
+ q("dip",CH.days,"When does your <span class=hl>energy drop</span> the most?","Pick the closest",[["☀️","Mid-morning","e"],["🍽️","After lunch","e"],["🌇","Late afternoon","a"],["🌙","In the evening, then I can't sleep","f"],["➖","It's fairly steady",""]]),
+ qm("sleep",CH.days,"How has your <span class=hl>sleep</span> been lately?","Choose all that apply",[["🌀","Hard to fall asleep","a"],["⏰","Waking up at 3-4 am","f"],["🔥","Waking up hot","f"],["🍃","Light, restless sleep","a"],["🪫","Tired even after a full night","e"],["😴","I sleep well",""]]),
+ q("fog",CH.days,"How often does your mind feel <span class=hl>foggy</span>?","Forgetting words, losing focus, slower thinking",[["☁️","Most days","a"],["🌤️","Sometimes",""],["☀️","Rarely",""]]),
  {id:"mood",ch:CH.days,render:()=>`
-   <h2>How steady has your mood been lately?</h2><p class="sub">1 = up and down all the time, 5 = very steady</p>
+   <h2>How <span class="hl">steady</span> has your mood been lately?</h2><p class="sub">1 = up and down all the time, 5 = very steady</p>
    <div class="illu" style="font-size:64px">🌊</div>
    <div class="scale">${[1,2,3,4,5].map(n=>`<button onclick="pick('mood',${n})">${n}</button>`).join("")}</div>
    <div class="scale-l"><span>Up and down</span><span>Very steady</span></div>`},
@@ -184,12 +211,12 @@ const SCREENS=[
    <p class="sub">Many women first notice it as tiredness, poor sleep or a foggy head and put it down to stress. Eastern traditions see this as a change of season: the routines that fitted at 30 stop fitting now.</p>
    <div class="panel" style="font-size:14px;line-height:1.5">The good news: small daily rituals that suit <b>your</b> rhythm can help you feel more like yourself again.</div>
    ${cta("Find my rhythm")}`},
- q("temp",CH.rhythm,"You usually feel…","Your rhythm type, question 1 of 4",[["🧣","Often cold","a"],["🥵","Often warm","f"],["🛋️","Comfortable, a bit sluggish","e"]]),
- q("stress",CH.rhythm,"Under stress, you usually…","Your rhythm type, question 2 of 4",[["🌀","Worry and overthink","a"],["😤","Get irritated and push harder","f"],["🐢","Withdraw and slow down","e"]]),
- q("body",CH.rhythm,"Your body most often feels…","Your rhythm type, question 3 of 4",[["🍃","Light and restless","a"],["🔥","Warm and tense","f"],["🪨","Heavy and slow","e"]]),
- q("pace",CH.rhythm,"Your natural pace is…","Your rhythm type, question 4 of 4",[["💨","Quick, many ideas at once","a"],["🎯","Focused and driven","f"],["🌳","Calm and steady","e"]]),
- q("others",CH.rhythm,"Do you put everyone else's needs before your own?","Children, parents, work, partner",[["🔁","Almost always",""],["🙂","Often",""],["⚖️","Sometimes",""],["🧘","Rarely",""]]),
- q("lasttime",CH.rhythm,"When did you last have an hour just for you?","Be honest, nobody is judging",[["📅","This week",""],["🗓️","This month",""],["🤷","I can't remember",""]]),
+ q("temp",CH.rhythm,"Your <span class=hl>body temperature</span> is usually…","Your rhythm type, question 1 of 4",[["🧣","Often cold","a"],["🥵","Often warm","f"],["🛋️","Comfortable, a bit sluggish","e"]]),
+ q("stress",CH.rhythm,"Under <span class=hl>stress</span>, you usually…","Your rhythm type, question 2 of 4",[["🌀","Worry and overthink","a"],["😤","Get irritated and push harder","f"],["🐢","Withdraw and slow down","e"]]),
+ q("body",CH.rhythm,"Your <span class=hl>body</span> most often feels…","Your rhythm type, question 3 of 4",[["🍃","Light and restless","a"],["🔥","Warm and tense","f"],["🪨","Heavy and slow","e"]]),
+ q("pace",CH.rhythm,"Your natural <span class=hl>pace</span> is…","Your rhythm type, question 4 of 4",[["💨","Quick, many ideas at once","a"],["🎯","Focused and driven","f"],["🌳","Calm and steady","e"]]),
+ q("others",CH.rhythm,"Do you put <span class=hl>everyone else's needs</span> before your own?","Children, parents, work, partner",[["🔁","Almost always",""],["🙂","Often",""],["⚖️","Sometimes",""],["🧘","Rarely",""]]),
+ q("lasttime",CH.rhythm,"When did you last have <span class=hl>an hour just for you</span>?","Be honest, nobody is judging",[["📅","This week",""],["🗓️","This month",""],["🤷","I can't remember",""]]),
  {id:"hope",ch:CH.rhythm,render:()=>`
    <h2>Just <span class="hl">15 minutes a day</span>, matched to your type</h2>
    <p class="sub">No experience or equipment needed. Short practices you can do at home</p>
@@ -197,12 +224,12 @@ const SCREENS=[
    <div class="kv"><div class="ic">🌙</div><div><b>Evening rest</b><small>Sound bath and yoga nidra to wind down before sleep</small></div></div>
    <div class="kv"><div class="ic">📈</div><div><b>Day by day</b><small>A 28-day plan with a check-in so you see what changes</small></div></div>
    ${cta("Continue")}`},
- qm("goal",CH.rhythm,"What would you most like to feel again?","Choose all that apply",[["😴","Sleep deeper",""],["🧠","A clearer head",""],["🌊","A steadier mood",""],["⚡","More energy",""],["🌸","Like myself again",""]]),
+ qm("goal",CH.rhythm,"What would you most like to <span class=hl>feel again</span>?","Choose all that apply",[["😴","Sleep deeper",""],["🧠","A clearer head",""],["🌊","A steadier mood",""],["⚡","More energy",""],["🌸","Like myself again",""]]),
  {id:"analyze",ch:CH.plan,auto:true,render:()=>`
-   <h2>Finding your rhythm type…</h2>
+   <h2>Finding your <span class="hl">rhythm type</span>…</h2>
    <div class="ring"><svg width="170" height="170"><circle cx="85" cy="85" r="74" stroke="#2D2740" stroke-width="12" fill="none"/><circle id="rc" cx="85" cy="85" r="74" stroke="#F3C969" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"/></svg><b id="rp">0%</b></div>
    <div class="steps"><div class="step" id="s1"><span>Your days</span><span class="d"></span></div><div class="step" id="s2"><span>Your rhythm type</span><span class="d"></span></div><div class="step" id="s3"><span>Your goals</span><span class="d"></span></div></div>`,after:analyze},
- {id:"result",ch:CH.plan,render:()=>{const t=TYPES[S.type];const pos=balance();return `
+ {id:"result",ch:CH.plan,top:true,render:()=>{const t=TYPES[S.type];const pos=balance();return `
    <h2>Your rhythm type: <span class="hl">${t.em} ${t.name}</span></h2>
    <div class="panel">
      <div class="meter"><i style="left:${pos}%"></i><em style="left:${pos}%">You now</em></div>
@@ -213,8 +240,8 @@ const SCREENS=[
      <div class="kv"><div class="ic">🌱</div><div><small>What helps your type</small>${t.helps}</div></div>
      <p class="note" style="margin-top:14px">This is a self-reflection summary based on your answers, not a medical or psychological assessment. If symptoms worry you, talk to your doctor.</p>
    </div>${cta("Continue")}`}},
- q("minutes",CH.plan,"How much time can you give yourself each day?","We'll build the plan around it",[["⏱️","10 minutes",""],["🕒","15 minutes",""],["🕓","20 minutes",""]]),
- q("when",CH.plan,"When would you like to practise?","",[["🌅","In the morning",""],["🌙","In the evening",""],["🔁","Both, short sessions",""]]),
+ q("minutes",CH.plan,"How much <span class=hl>time</span> can you give yourself each day?","We'll build the plan around it",[["⏱️","10 minutes",""],["🕒","15 minutes",""],["🕓","20 minutes",""]]),
+ q("when",CH.plan,"<span class=hl>When</span> would you like to practise?","Pick what fits your day",[["🌅","In the morning",""],["🌙","In the evening",""],["🔁","Both, short sessions",""]]),
  {id:"build",ch:CH.plan,auto:true,render:()=>`
    <h2>Creating your <span class="hl">28-day Second Spring plan</span></h2>
    <div class="steps" style="margin-top:22px"><div class="step" id="b1"><span>Your rhythm type</span><span class="d"></span></div><div class="step" id="b2"><span>Morning practices</span><span class="d"></span></div><div class="step" id="b3"><span>Evening practices</span><span class="d"></span></div><div class="step" id="b4"><span>Your 28 days</span><span class="d"></span></div></div>
@@ -231,12 +258,13 @@ const SCREENS=[
    <input class="txt" id="em" type="email" placeholder="your@email.com" autocomplete="email" value="${esc(S.email)}">
    <div class="err" id="eme"></div>
    <p class="note">🔒 We respect your privacy and never sell your data. Demo: any address works (e.g. test@test.com); nothing is sent or stored.</p>
-   <div class="cta"><button class="btn" onclick="saveEmail()">Continue</button></div>`},
+   <div class="cta"><button class="btn" onclick="saveEmail()">Continue</button>
+   <p class="legal">By continuing you agree to our <a href="#" onclick="return false">Terms</a> and <a href="#" onclick="return false">Privacy Policy</a>. Second Spring is a wellbeing program, not medical advice.</p></div>`},
  {id:"name",ch:CH.plan,render:()=>`
-   <h2>What's your name?</h2><p class="sub">So your plan feels like yours</p>
+   <h2>What's your <span class="hl">name</span>?</h2><p class="sub">So your plan feels like yours</p>
    <input class="txt" id="nm" placeholder="Your name" autocomplete="given-name" value="${esc(S.name)}">
    <div class="cta"><button class="btn" onclick="S.name=$('#nm').value.trim().slice(0,30);next()">Continue</button><button class="btn ghost" onclick="next()">Skip</button></div>`},
- qs("source",CH.plan,"Where did you hear about us?","It helps us grow",[["📸","Instagram or Facebook"],["🎵","TikTok"],["▶️","YouTube"],["🔎","Google search"],["👭","A friend or family member"],["🎙️","A podcast or article"],["💬","Other"]]),
+ qs("source",CH.plan,"Have you <span class=hl>heard of us</span> before?","Optional, one tap. It helps us understand what brought you here",[["📱","Yes, I've seen your ads"],["👭","Yes, a friend told me"],["📰","Yes, I read or heard about you"],["✨","No, this is my first time"]]),
  {id:"ready",ch:CH.plan,render:()=>`
    <h2>${S.name?esc(S.name)+", your":"Your"} <span class="hl">28-day plan</span> is ready</h2>
    <p class="sub">Built for the ${TYPES[S.type].name} rhythm · ${minText()} a day</p>
@@ -248,13 +276,13 @@ const SCREENS=[
    </div>
    <p class="note center" style="margin-top:30px">Illustration of the plan's stages, not a promised result. Individual experience varies.</p>
    ${cta("See my plan")}`},
- {id:"pay",ch:"",render:paywall,after:startTimer},
+ {id:"pay",ch:"",top:true,render:paywall,after:startTimer},
  {id:"thanks",ch:"",render:()=>`
    <div class="illu" style="margin-top:30px">${blob(120)}</div>
-   <h2>Thank you${S.name?", "+esc(S.name):""}!</h2>
+   <h2><span class="hl">Thank you</span>${S.name?", "+esc(S.name):""}!</h2>
    <p class="sub">This is a prototype for a test task, so no payment was taken.<br>In the real product this button would open a checkout with the terms shown above.</p>
    <div class="panel" style="font-size:13.5px;line-height:1.6">
-     <b>Your answers in this demo</b><br>Rhythm type: ${TYPES[S.type].name}<br>Plan: ${PLANS[S.plan].nm}, $${PLANS[S.plan].price}<br>Heard about us: ${esc(S.source||"skipped")}<br>Renewal reminder: ${S.remind?"on":"off"}
+     <b>Your answers in this demo</b><br>Rhythm type: ${TYPES[S.type].name}<br>Plan: ${PLANS[S.plan].nm}, first payment $${S.paid??PLANS[S.plan].price}, then $${PLANS[S.plan].price} every ${PLANS[S.plan].per}<br>Heard about us: ${esc(S.source||"skipped")}<br>Renewal reminder: ${S.remind?"on":"off"}
    </div>
    <div class="cta"><button class="btn" onclick="restart()">Start again</button></div>`}
 ];
@@ -263,18 +291,49 @@ const SCREENS=[
 function tile(label,em,bg,key,val){return `<button class="tile" data-v="${esc(val)}" onclick="pick('${key}',this.dataset.v)"><div class="av" style="background:${bg}">${em}</div><div class="go"><span>${label}</span><span>›</span></div></button>`}
 function q(id,ch,title,sub,opts){return {id,ch,render:()=>`<h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}<div class="opts">${opts.map(o=>`<button class="opt" data-l="${esc(o[1])}" onclick="pick('${id}','${o[2]}',this.dataset.l)"><span class="em">${o[0]}</span>${o[1]}</button>`).join("")}</div>`}}
 function qs(id,ch,title,sub,opts){return {id,ch,render:()=>`<h2>${title}</h2><p class="sub">${sub}</p><div class="opts">${opts.map(o=>`<button class="opt" data-l="${esc(o[1])}" onclick="S.source=this.dataset.l;next()"><span class="em">${o[0]}</span>${o[1]}</button>`).join("")}</div><div class="cta"><button class="btn ghost" onclick="next()">Skip</button></div>`}}
-function qm(id,ch,title,sub,opts){return {id,ch,render:()=>`<h2>${title}</h2><p class="sub">${sub}</p><div class="opts" id="ms">${opts.map((o,i)=>`<button class="opt" data-t="${o[2]}" data-none="${o[2]===""&&i===opts.length-1&&id==="sleep"}" onclick="tog(this)"><span class="em">${o[0]}</span>${o[1]}<span class="ck"></span></button>`).join("")}</div><div class="cta"><button class="btn" id="msb" disabled onclick="saveMulti('${id}')">Continue</button></div>`}}
+function qm(id,ch,title,sub,opts){return {id,ch,render:()=>`<h2>${title}</h2><p class="sub">${sub}</p><div class="opts" id="ms">${opts.map((o,i)=>`<button class="opt" data-t="${o[2]}" data-l="${esc(o[1])}" data-none="${o[2]===""&&i===opts.length-1&&id==="sleep"}" onclick="tog(this)"><span class="em">${o[0]}</span>${o[1]}<span class="ck"></span></button>`).join("")}</div><div class="cta"><button class="btn" id="msb" disabled onclick="saveMulti('${id}')">Continue</button></div>`}}
+const AGES=["Under 35","35-44","45-54","55+"];
+/* drawn avatar: g = f/m, age 0-3 (4 = neutral for the first screen), mood calm/tired/bright */
+function avatar(g,age,mood,size){
+ size=size||92;
+ const SK=["#F1C7A6","#C68B67","#EBB792","#9A6449","#E3AE8A"],HR=["#2E2018","#1E1612","#6B4127","#D9D3E2","#4A3024"];
+ const sk=SK[age],hr=HR[age],top=g==="m"?"#4FA88A":"#C77DA0",ink="#3E2A24";
+ let s=`<svg viewBox="0 0 84 84" width="${size}" height="${size}" aria-hidden="true">`;
+ if(g!=="m")s+=`<path d="M19 47Q17 16 42 16Q67 16 65 47L68 76Q42 82 16 76Z" fill="${hr}"/>`;
+ s+=`<path d="M11 88Q13 63 42 61Q71 63 73 88Z" fill="${top}"/><rect x="36.5" y="47" width="11" height="15" rx="4" fill="${sk}"/><ellipse cx="42" cy="37.5" rx="14.5" ry="16.5" fill="${sk}"/>`;
+ s+= g==="m"?`<path d="M27 37Q25 18 42 18Q59 18 57 37Q55 26 46 25.5Q37 28 28 30Z" fill="${hr}"/>`
+           :`<path d="M27.5 37Q27 19 42 19Q58 19 57 38Q51 26 38 27.5Q31 30 27.5 37Z" fill="${hr}"/>`;
+ if(age===2)s+=`<path d="M44 20.5Q53 21.5 55.5 30" stroke="#D8C3AA" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+ const st=`stroke="${ink}" stroke-width="1.6" fill="none" stroke-linecap="round"`;
+ if(mood==="tired")s+=`<path d="M34 39h6M44 39h6" ${st}/><path d="M34.5 42.6q2.7 1.3 5.4 0M44.5 42.6q2.7 1.3 5.4 0" stroke="#000" stroke-opacity=".22" stroke-width="1.2" fill="none"/><path d="M38 48.6q4-1.6 8 0" ${st}/>`;
+ else if(mood==="bright")s+=`<circle cx="37" cy="38.5" r="1.9" fill="${ink}"/><circle cx="47" cy="38.5" r="1.9" fill="${ink}"/><circle cx="32.5" cy="44" r="3" fill="#F08080" opacity=".4"/><circle cx="51.5" cy="44" r="3" fill="#F08080" opacity=".4"/><path d="M36.5 46q5.5 5 11 0" ${st}/>`;
+ else s+=`<path d="M34.5 39q2.5 2 5 0M44.5 39q2.5 2 5 0" ${st}/><path d="M38.5 46.6q3.5 2.6 7 0" ${st}/>`;
+ if(age===3)s+=`<g fill="none" stroke="#3A3352" stroke-width="1.3"><circle cx="37" cy="39" r="4.8"/><circle cx="47" cy="39" r="4.8"/><path d="M41.8 39h0.4"/></g>`;
+ return s+`</svg>`;
+}
 function cta(t){return `<div class="cta"><button class="btn" onclick="next()">${t}</button></div>`}
 function blob(s){return `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><defs><radialGradient id="g1"><stop offset="0" stop-color="#F3C969"/><stop offset="1" stop-color="#F3C969" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#g1)" opacity=".35"/><g transform="translate(50 50)">${[0,72,144,216,288].map((r,i)=>`<ellipse rx="13" ry="22" cy="-18" transform="rotate(${r})" fill="${["#F3C969","#F2A47E","#A88BF0","#7E5FD6","#F3C969"][i]}" opacity=".9"/>`).join("")}<circle r="8" fill="#15121E"/></g></svg>`}
 function seasons(){return `<svg width="260" height="96" viewBox="-20 0 270 96"><path d="M10 70 Q60 10 115 45 T220 22" stroke="#A88BF0" stroke-width="3" fill="none" stroke-dasharray="5 6"/><circle cx="10" cy="70" r="9" fill="#7E5FD6"/><circle cx="115" cy="45" r="9" fill="#F2A47E"/><circle cx="220" cy="22" r="11" fill="#F3C969"/><text x="10" y="88" fill="#A69FBA" font-size="10" text-anchor="middle">before</text><text x="115" y="68" fill="#A69FBA" font-size="10" text-anchor="middle">now</text><text x="205" y="45" fill="#F3C969" font-size="10" text-anchor="middle">second spring</text></svg>`}
 
 /* ---------- flow ---------- */
+const CH_ORDER=[CH.you,CH.days,CH.rhythm,CH.plan];
+const CHEER=["Great start","Nice, keep going","Over halfway there","Almost there"];
+function chapOf(i){const c=SCREENS[i].ch;return c?CH_ORDER.indexOf(c):(SCREENS[i].id==="gender"?0:-1)}
+function progress(){
+ const c=chapOf(idx),segs=document.querySelectorAll("#segs i");
+ $("#segs").classList.toggle("hide",c<0);
+ if(c<0){$("#chap").innerHTML="";return}
+ const inCh=SCREENS.map((s,i)=>i).filter(i=>chapOf(i)===c),pos=inCh.indexOf(idx);
+ /* each chapter is an equal segment; inside it progress is front-loaded (square root), so early taps move the bar more */
+ const f=Math.sqrt((pos+1)/inCh.length);
+ segs.forEach((el,k)=>el.style.width=(k<c?100:k===c?Math.round(f*100):0)+"%");
+ const last=pos===inCh.length-1&&c===3;
+ $("#chap").innerHTML=`<span>${CH_ORDER[c]} · ${c+1}/4</span><em>${last?"Your plan is ready":CHEER[c]}</em>`;
+}
 function render(){
  const sc=SCREENS[idx];
- main.innerHTML=`<section class="screen">${sc.render()}</section>`;
- $("#chap").textContent=sc.ch||"";
- const quiz=SCREENS.findIndex(s=>s.id==="pay");
- $("#bar").style.width=Math.min(100,Math.round(idx/(quiz)*100))+"%";
+ main.innerHTML=`<section class="screen${sc.top?" top":""}">${sc.render()}</section>`;
+ progress();
  $("#back").classList.toggle("show",idx>0&&!sc.auto&&sc.id!=="thanks");
  if(sc.after)sc.after();
  window.scrollTo(0,0);
@@ -289,7 +348,7 @@ function tog(el){
  el.classList.toggle("sel");
  $("#msb").disabled=!box.querySelector(".sel");
 }
-function saveMulti(id){S.answers[id]=[...document.querySelectorAll("#ms .sel")].map(o=>o.dataset.t);next()}
+function saveMulti(id){const sel=[...document.querySelectorAll("#ms .sel")];S.answers[id]=sel.map(o=>o.dataset.t);S.answers[id+"_l"]=sel.map(o=>o.dataset.l);next()}
 function saveEmail(){
  const v=$("#em").value.trim();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){$("#eme").textContent="Please enter a valid email";return}
@@ -347,24 +406,57 @@ const PLANS={
  "1m":{nm:"1-month plan",price:30,per:"month",days:30},
  "3m":{nm:"3-month plan",price:60,per:"3 months",days:90},
  "12m":{nm:"1-year plan",price:80,per:"year",days:365}};
-const OFFER_MS=10*60*1000;
+/* personal offer: -20% on the FIRST payment only, for 5 minutes from the first paywall view.
+   The start time is stored, so reloading the page does not restart the timer. Renewals are always at the regular price. */
+const OFFER_MS=5*60*1000, OFFER_OFF=0.2;
 function offerLeft(){
- let st=0;try{st=+localStorage.getItem("ss_offer_start")||0}catch(e){}
- if(!st){st=Date.now();try{localStorage.setItem("ss_offer_start",st)}catch(e){}}
+ let st=0;try{st=+localStorage.getItem("ss_offer5_start")||0}catch(e){}
+ if(!st){st=Date.now();try{localStorage.setItem("ss_offer5_start",st)}catch(e){}}
  return Math.max(0,st+OFFER_MS-Date.now());
 }
+const live=()=>offerLeft()>0;
+const first=p=>live()?Math.round(p.price*(1-OFFER_OFF)):p.price;
+const GOAL_TXT={"Sleep deeper":"Deeper, calmer sleep","A clearer head":"A clearer head","A steadier mood":"A steadier mood","More energy":"More energy in the day","Like myself again":"Feeling like yourself again"};
+function nowList(){
+ const a=S.answers,n=[];
+ if(a.wake==="e"||a.wake==="f")n.push("Tired mornings");else if(a.wake==="a")n.push("Tense mornings");
+ if(Array.isArray(a.sleep)&&a.sleep.some(x=>x))n.push("Restless sleep");
+ if(a.fog==="a")n.push("A foggy head");
+ if(a.mood&&a.mood<=2)n.push("Mood up and down");
+ if(a.others_l==="Almost always"||a.lasttime_l==="I can't remember")n.push("No time for yourself");
+ if(!n.length)n.push(TYPES[S.type].pattern);
+ return n.slice(0,3);
+}
+function goalList(){const g=(S.answers.goal_l||[]).map(x=>GOAL_TXT[x]||x);return (g.length?g:["Steadier energy","Calmer evenings"]).slice(0,3)}
+const REVIEWS=[
+ ["The video and text training is clear and useful","Derek B.",5,"Oct 2026"],
+ ["Your videos help me to reach a higher energy level.","J. Gray",4,"Aug 2026"],
+ ["The app is very user-friendly too with great content.","Daniel D.",5,"Oct 2026"]];
+function offerBar(){
+ return live()
+  ?`<div class="timer sticky" id="tm"><div><small>YOUR PERSONAL OFFER</small><span style="font-size:14px" id="tml">-20% on your first payment</span></div><b id="tmv">${fmt(offerLeft())}</b></div>`
+  :`<div class="timer over" id="tm"><div><small style="color:var(--muted)">PERSONAL OFFER</small><span style="font-size:14px" id="tml">Has ended, regular prices apply</span></div><b id="tmv">00:00</b></div>`;
+}
 function paywall(){
- const live=offerLeft()>0,t=TYPES[S.type];
- return `
- <div class="timer ${live?"":"over"}" id="tm"><span style="font-size:13px" id="tml">${live?"Start now to get the welcome bonus":"Welcome bonus has ended"}</span><b id="tmv">${live?fmt(offerLeft()):"00:00"}</b></div>
- <div class="panel" id="bonus" style="margin-bottom:14px;font-size:13px;line-height:1.5;${live?"":"display:none"}">🎁 <b>Welcome bonus:</b> your rhythm summary as a PDF + a 7-night sound bath pack, free with any plan if you start within 10 minutes. Prices stay the same.</div>
- <h2>${S.name?esc(S.name)+", your":"Your"} <span class="hl">Second Spring plan</span></h2>
- <p class="sub">${t.em} ${t.name} rhythm · ${minText()} a day · 28-day program, then new practices every week</p>
+ const t=TYPES[S.type],g=S.answers.g||"f",ai=Math.max(0,AGES.indexOf(S.answers.age_l||S.answers.age));
+ return `<div id="ob">${offerBar()}</div>
+ <h2>${S.name?esc(S.name)+", here's":"Here's"} <span class="hl">who you're becoming</span></h2>
+ <p class="sub">${t.em} ${t.name} rhythm · ${minText()} a day · 28-day plan</p>
+ <div class="become">
+  <div class="col"><div class="pic" style="background:#2A2438">${avatar(g,ai,"tired",78)}</div><div class="lb">Now</div><ul>${nowList().map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="ar">→</div>
+  <div class="col goal"><div class="pic" style="background:radial-gradient(circle at 50% 40%,#F3C969,#C77DA0)">${avatar(g,ai,"bright",78)}</div><div class="lb">Your goal</div><ul>${goalList().map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ </div>
+ <p class="note center" style="margin:-8px 0 16px">Built from your answers and the goals you chose. A goal, not a promised result.</p>
+ <div class="rate"><b>4.6</b><span class="stars">★★★★<span style="opacity:.45">★</span></span><span>6,357 reviews of the Spirio app on Trustpilot</span></div>
  <div id="plans">${planHtml()}</div>
  <label class="consent"><input type="checkbox" id="agree" onchange="$('#buy').disabled=!this.checked"><span id="terms">${termsText()}</span></label>
  <label class="consent" style="justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:12px 14px;color:var(--text)"><span>🔔 Remind me 2 days before each renewal</span><input type="checkbox" id="remind" onchange="S.remind=this.checked" ${S.remind?"checked":""}></label>
- <button class="btn" id="buy" disabled onclick="next()">Start my plan</button>
- <p class="legal">Cancel anytime in the app in two taps or by email. 30-day money-back guarantee.</p>
+ <button class="btn" id="buy" disabled onclick="S.paid=first(PLANS[S.plan]);next()">Start my plan</button>
+ <p class="legal" id="offlegal">${offerLegal()}</p>
+ <div class="sect"><h3>What <span class="hl">Spirio</span> users say</h3>
+  ${REVIEWS.map(r=>`<div class="rev"><span class="stars">${"★".repeat(r[2])}</span><br>"${esc(r[0])}"<div class="who"><span>${esc(r[1])}, Trustpilot</span><span>${r[3]}</span></div></div>`).join("")}
+  <p class="note center">Second Spring would launch as a new program inside the Spirio app, so these are real public reviews of the Spirio app (trustpilot.com/review/spiriohub.com), quoted word for word.</p></div>
  <div class="sect"><h3>What's inside</h3><ul class="list">
   <li>A 28-day plan for the ${t.name} rhythm, ${minText()} a day</li>
   <li>Morning practices: Ayurvedic daily rhythm and breathwork</li>
@@ -375,25 +467,29 @@ function paywall(){
  <div class="sect"><h3>Questions</h3>
   <details><summary>Is this a medical program?</summary><p>No. Second Spring is a wellbeing program of Eastern practices. It does not diagnose or treat any condition and does not replace your doctor.</p></details>
   <details><summary>What if I miss a day?</summary><p>Nothing is lost. The plan simply continues from where you stopped.</p></details>
-  <details><summary>How do I cancel?</summary><p>In the app: Profile → Subscription → Cancel, two taps. Or email us. You keep access until the end of the paid period.</p></details></div>
+  <details><summary>How do I cancel?</summary><p>In the app: Profile → Subscription → Cancel, two taps. Or email us. You keep access until the end of the paid period.</p></details>
+  <details><summary>How does the personal offer work?</summary><p>If you start within 5 minutes of opening this page, your first payment is 20% off. After that the plan renews at the regular price. When the timer ends, the offer is gone, even if you reload the page.</p></details></div>
  <div class="sect panel center" style="font-size:13.5px;line-height:1.5"><b>🛡️ 30-day money-back guarantee</b><br><span style="color:var(--muted)">If the plan isn't for you, ask for a refund within 30 days.</span></div>
  <div class="cta"><button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Choose my plan</button></div>`;
 }
-function planHtml(){return Object.entries(PLANS).map(([k,p])=>`
+function offerLegal(){return "Cancel anytime in the app in two taps or by email. 30-day money-back guarantee."+(live()?" The 20% discount applies to the first payment only; renewals are at the regular price.":"")}
+function planHtml(){const on=live();return Object.entries(PLANS).map(([k,p])=>`
  <div class="plan ${S.plan===k?"sel":""}" onclick="selPlan('${k}')">${k==="3m"?'<span class="badge">RECOMMENDED</span>':""}
-  <span class="rd"></span><div><div class="nm">${p.nm}</div><div class="ds">$${p.price} every ${p.per}</div></div>
-  <div class="pr"><div>$${(p.price/p.days).toFixed(2)}</div><s style="text-decoration:none">per day</s></div></div>`).join("")}
-function termsText(){const p=PLANS[S.plan];return `I agree to be charged <b>$${p.price}</b> today and <b>$${p.price} every ${p.per}</b> after that until I cancel. I can cancel anytime in the app.`}
+  <span class="rd"></span><div><div class="nm">${p.nm}${on?'<span class="off">-20%</span>':""}</div><div class="ds">${on?`<s>$${p.price}</s> <b style="color:var(--text)">$${first(p)}</b> first ${p.per}, then $${p.price}`:`$${p.price} every ${p.per}`}</div></div>
+  <div class="pr"><div>$${(first(p)/p.days).toFixed(2)}</div><s style="text-decoration:none">per day</s></div></div>`).join("")}
+function termsText(){const p=PLANS[S.plan];return live()
+ ?`I agree to be charged <b>$${first(p)}</b> today for the first ${p.per} (20% off) and <b>$${p.price} every ${p.per}</b> after that until I cancel. I can cancel anytime in the app.`
+ :`I agree to be charged <b>$${p.price}</b> today and <b>$${p.price} every ${p.per}</b> after that until I cancel. I can cancel anytime in the app.`}
 function selPlan(k){S.plan=k;$("#plans").innerHTML=planHtml();$("#terms").innerHTML=termsText()}
 function fmt(ms){const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 let tmr;
 function startTimer(){
- clearInterval(tmr);
+ clearInterval(tmr);if(!live())return;
  tmr=setInterval(()=>{const v=$("#tmv");if(!v){clearInterval(tmr);return}
   const l=offerLeft();v.textContent=fmt(l);
-  if(l<=0){clearInterval(tmr);$("#tm").classList.add("over");$("#tml").textContent="Welcome bonus has ended";$("#bonus").style.display="none"}},1000);
+  if(l<=0){clearInterval(tmr);$("#ob").innerHTML=offerBar();selPlan(S.plan);$("#offlegal").textContent=offerLegal()}},1000);
 }
-function restart(){S.answers={};S.name="";S.email="";S.source="";S.type=null;S.plan="3m";hist.length=0;idx=0;render()}
+function restart(){S.answers={};S.name="";S.email="";S.source="";S.type=null;S.plan="3m";S.paid=null;hist.length=0;idx=0;render()}
 
 render();
 </script>

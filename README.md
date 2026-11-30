@@ -5,7 +5,9 @@ Clickable web-funnel prototype for a Product Marketing Manager test task (SKELAR
 **Live:** https://grishchukvalentine-hash.github.io/second-spring/
 
 - Product hypothesis: a 28-day plan of short Eastern practices (Ayurvedic daily rhythm, breathwork, sound bath, yoga nidra) for women in midlife who "don't feel like themselves".
-- Funnel: gender and age → normalization → self-check in chapters → rhythm type (Air / Fire / Earth) → verdict on a scale → commitments → 60-second breathing (skippable) → email, name, attribution → personal plan → paywall.
-- Compliance choices: no health claims, no fake reviews or user counts, case-data prices ($30 / $60 / $80 for 1, 3 and 12 months) with a real 10-minute welcome bonus that does not reset on reload and does not change the price, price and renewal terms next to the button with explicit consent, simple cancellation.
+- Funnel: gender and age (illustrated tiles) → normalization → self-check in four chapters → rhythm type (Air / Fire / Earth) → verdict on a scale → commitments → 60-second breathing (skippable) → email (Terms and Privacy consent here, not on the first screen), name, "have you heard of us before?" (skippable) → personal plan → paywall.
+- UX: content anchored to the bottom of the screen for one-hand use; one keyword highlighted on every screen; progress bar split into four chapter segments and front-loaded, with short encouraging copy.
+- Paywall: "Now → Your goal" built from the user's own answers and chosen goals (framed as a goal, not a promised result); real public Trustpilot reviews and rating of the Spirio app (4.6 from 6,357 reviews), quoted word for word; a personal offer of 20% off the first payment ($24 / $48 / $64) for 5 minutes, after which the case prices apply ($30 / $60 / $80). Renewals are always at the regular price.
+- Compliance choices: no health claims, no invented reviews or user counts, the offer timer is stored and does not restart on reload, price and renewal terms next to the button with explicit consent, optional renewal reminder, simple cancellation.
 
-This is a prototype: no data is sent or stored and no payment is taken. Not affiliated with or branded as Spirio.
+This is a prototype: no data is sent or stored and no payment is taken. Built as a concept for the Spirio case; not an official Spirio product.
