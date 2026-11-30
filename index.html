@@ -230,7 +230,7 @@ const SCREENS=[
    <p class="sub">You'll get your plan and your rhythm summary</p>
    <input class="txt" id="em" type="email" placeholder="your@email.com" autocomplete="email" value="${esc(S.email)}">
    <div class="err" id="eme"></div>
-   <p class="note">🔒 We respect your privacy and never sell your data. In this prototype nothing is sent or stored.</p>
+   <p class="note">🔒 We respect your privacy and never sell your data. Demo: any address works (e.g. test@test.com); nothing is sent or stored.</p>
    <div class="cta"><button class="btn" onclick="saveEmail()">Continue</button></div>`},
  {id:"name",ch:CH.plan,render:()=>`
    <h2>What's your name?</h2><p class="sub">So your plan feels like yours</p>
@@ -254,7 +254,7 @@ const SCREENS=[
    <h2>Thank you${S.name?", "+esc(S.name):""}!</h2>
    <p class="sub">This is a prototype for a test task, so no payment was taken.<br>In the real product this button would open a checkout with the terms shown above.</p>
    <div class="panel" style="font-size:13.5px;line-height:1.6">
-     <b>Your answers in this demo</b><br>Rhythm type: ${TYPES[S.type].name}<br>Plan: ${PLANS[S.plan].nm}<br>Heard about us: ${esc(S.source||"skipped")}
+     <b>Your answers in this demo</b><br>Rhythm type: ${TYPES[S.type].name}<br>Plan: ${PLANS[S.plan].nm}, $${PLANS[S.plan].price}<br>Heard about us: ${esc(S.source||"skipped")}
    </div>
    <div class="cta"><button class="btn" onclick="restart()">Start again</button></div>`}
 ];
@@ -344,9 +344,9 @@ function breathe(){
 
 /* ---------- paywall ---------- */
 const PLANS={
- "1m":{nm:"1-month plan",intro:19.99,full:39.99,per:"month",days:30},
- "3m":{nm:"3-month plan",intro:44.99,full:89.99,per:"3 months",days:90},
- "6m":{nm:"6-month plan",intro:59.99,full:119.99,per:"6 months",days:180}};
+ "1m":{nm:"1-month plan",price:30,per:"month",days:30},
+ "3m":{nm:"3-month plan",price:60,per:"3 months",days:90},
+ "12m":{nm:"1-year plan",price:80,per:"year",days:365}};
 const OFFER_MS=10*60*1000;
 function offerLeft(){
  let st=0;try{st=+localStorage.getItem("ss_offer_start")||0}catch(e){}
@@ -356,11 +356,12 @@ function offerLeft(){
 function paywall(){
  const live=offerLeft()>0,t=TYPES[S.type];
  return `
- <div class="timer ${live?"":"over"}" id="tm"><span style="font-size:13px">${live?"Your intro price is reserved for":"Intro offer has ended"}</span><b id="tmv">${live?fmt(offerLeft()):"00:00"}</b></div>
+ <div class="timer ${live?"":"over"}" id="tm"><span style="font-size:13px" id="tml">${live?"Start now to get the welcome bonus":"Welcome bonus has ended"}</span><b id="tmv">${live?fmt(offerLeft()):"00:00"}</b></div>
+ <div class="panel" id="bonus" style="margin-bottom:14px;font-size:13px;line-height:1.5;${live?"":"display:none"}">🎁 <b>Welcome bonus:</b> your rhythm summary as a PDF + a 7-night sound bath pack, free with any plan if you start within 10 minutes. Prices stay the same.</div>
  <h2>${S.name?esc(S.name)+", your":"Your"} <span class="hl">Second Spring plan</span></h2>
  <p class="sub">${t.em} ${t.name} rhythm · ${minText()} a day · 28-day program, then new practices every week</p>
- <div id="plans">${planHtml(live)}</div>
- <label class="consent"><input type="checkbox" id="agree" onchange="$('#buy').disabled=!this.checked"><span id="terms">${termsText(live)}</span></label>
+ <div id="plans">${planHtml()}</div>
+ <label class="consent"><input type="checkbox" id="agree" onchange="$('#buy').disabled=!this.checked"><span id="terms">${termsText()}</span></label>
  <button class="btn" id="buy" disabled onclick="next()">Start my plan</button>
  <p class="legal">Cancel anytime in the app in two taps or by email. 30-day money-back guarantee.</p>
  <div class="sect"><h3>What's inside</h3><ul class="list">
@@ -368,7 +369,7 @@ function paywall(){
   <li>Morning practices: Ayurvedic daily rhythm and breathwork</li>
   <li>Evening practices: sound bath and yoga nidra</li>
   <li>A weekly check-in to track sleep, energy and mood in your own words</li>
-  <li>Your rhythm summary as a PDF</li></ul></div>
+  <li>New practices every week after the 28 days</li></ul></div>
  <div class="sect"><h3>Your first week</h3><div class="week">${["Breath","Nidra","Rhythm","Sound","Nidra","Walk","Review"].map((x,i)=>`<div>Day ${i+1}<b>${["🌬️","🌙","🌅","🎵","🌙","🚶‍♀️","📝"][i]}</b>${x}</div>`).join("")}</div></div>
  <div class="sect"><h3>Questions</h3>
   <details><summary>Is this a medical program?</summary><p>No. Second Spring is a wellbeing program of Eastern practices. It does not diagnose or treat any condition and does not replace your doctor.</p></details>
@@ -377,19 +378,19 @@ function paywall(){
  <div class="sect panel center" style="font-size:13.5px;line-height:1.5"><b>🛡️ 30-day money-back guarantee</b><br><span style="color:var(--muted)">If the plan isn't for you, ask for a refund within 30 days.</span></div>
  <div class="cta"><button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Choose my plan</button></div>`;
 }
-function planHtml(live){return Object.entries(PLANS).map(([k,p])=>`
- <div class="plan ${S.plan===k?"sel":""}" onclick="selPlan('${k}')">${k==="3m"?'<span class="badge">BEST VALUE</span>':""}
-  <span class="rd"></span><div><div class="nm">${p.nm}</div><div class="ds">${live?`$${p.intro} first ${p.per}, then $${p.full} every ${p.per}`:`$${p.full} every ${p.per}`}</div></div>
-  <div class="pr">${live?`<s>$${p.full}</s>`:""}<div>$${(((live?p.intro:p.full))/p.days).toFixed(2)}</div><s style="text-decoration:none">per day</s></div></div>`).join("")}
-function termsText(live){const p=PLANS[S.plan];return `I agree to be charged <b>$${live?p.intro:p.full}</b> today and <b>$${p.full} every ${p.per}</b> after that until I cancel. I can cancel anytime in the app.`}
-function selPlan(k){S.plan=k;const live=offerLeft()>0;$("#plans").innerHTML=planHtml(live);$("#terms").innerHTML=termsText(live)}
+function planHtml(){return Object.entries(PLANS).map(([k,p])=>`
+ <div class="plan ${S.plan===k?"sel":""}" onclick="selPlan('${k}')">${k==="3m"?'<span class="badge">RECOMMENDED</span>':""}
+  <span class="rd"></span><div><div class="nm">${p.nm}</div><div class="ds">$${p.price} every ${p.per}</div></div>
+  <div class="pr"><div>$${(p.price/p.days).toFixed(2)}</div><s style="text-decoration:none">per day</s></div></div>`).join("")}
+function termsText(){const p=PLANS[S.plan];return `I agree to be charged <b>$${p.price}</b> today and <b>$${p.price} every ${p.per}</b> after that until I cancel. I can cancel anytime in the app.`}
+function selPlan(k){S.plan=k;$("#plans").innerHTML=planHtml();$("#terms").innerHTML=termsText()}
 function fmt(ms){const s=Math.ceil(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 let tmr;
 function startTimer(){
  clearInterval(tmr);
  tmr=setInterval(()=>{const v=$("#tmv");if(!v){clearInterval(tmr);return}
   const l=offerLeft();v.textContent=fmt(l);
-  if(l<=0){clearInterval(tmr);const tm=$("#tm");tm.classList.add("over");tm.querySelector("span").textContent="Intro offer has ended";$("#plans").innerHTML=planHtml(false);$("#terms").innerHTML=termsText(false)}},1000);
+  if(l<=0){clearInterval(tmr);$("#tm").classList.add("over");$("#tml").textContent="Welcome bonus has ended";$("#bonus").style.display="none"}},1000);
 }
 function restart(){S.answers={};S.name="";S.email="";S.source="";S.type=null;S.plan="3m";hist.length=0;idx=0;render()}
 
