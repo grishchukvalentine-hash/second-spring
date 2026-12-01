@@ -426,6 +426,7 @@ function offerLeft(){
  return Math.max(0,st+OFFER_MS-Date.now());
 }
 const live=()=>offerLeft()>0;
+function resetOffer(){try{localStorage.removeItem("ss_offer5_start")}catch(e){}render()}
 const first=p=>live()?Math.round(p.price*(1-OFFER_OFF)):p.price;
 const GOAL_TXT={"Sleep deeper":"Deeper, calmer sleep","A clearer head":"A clearer head","A steadier mood":"A steadier mood","More energy":"More energy in the day","Like myself again":"Feeling like yourself again"};
 function nowList(){
@@ -446,7 +447,7 @@ const REVIEWS=[
 function offerBar(){
  return live()
   ?`<div class="timer sticky" id="tm"><div><small>YOUR PERSONAL OFFER</small><span style="font-size:14px" id="tml">-20% on your first payment</span></div><b id="tmv">${fmt(offerLeft())}</b></div>`
-  :`<div class="timer over" id="tm"><div><small style="color:var(--muted)">PERSONAL OFFER</small><span style="font-size:14px" id="tml">Has ended, regular prices apply</span></div><b id="tmv">00:00</b></div>`;
+  :`<div class="timer over" id="tm"><div><small style="color:var(--muted)">PERSONAL OFFER</small><span style="font-size:14px" id="tml">Has ended, regular prices apply</span><br><a href="#" onclick="resetOffer();return false" style="font-size:11px;color:var(--lav)">Prototype only: restart the 5-minute timer</a></div><b id="tmv">00:00</b></div>`;
 }
 function paywall(){
  const t=TYPES[S.type],g=S.answers.g||"f",ai=Math.max(0,AGES.indexOf(S.answers.age_l||S.answers.age));
@@ -500,7 +501,7 @@ function startTimer(){
   const l=offerLeft();v.textContent=fmt(l);
   if(l<=0){clearInterval(tmr);$("#ob").innerHTML=offerBar();selPlan(S.plan);$("#offlegal").textContent=offerLegal()}},1000);
 }
-function restart(){S.answers={};S.name="";S.email="";S.source="";S.type=null;S.plan="3m";S.paid=null;hist.length=0;idx=0;render()}
+function restart(){try{localStorage.removeItem("ss_offer5_start")}catch(e){}S.answers={};S.name="";S.email="";S.source="";S.type=null;S.plan="3m";S.paid=null;hist.length=0;idx=0;render()}
 
 render();
 </script>
