@@ -190,6 +190,11 @@ const SCREENS=[
    <div class="grid2">
      ${tile("Woman",avatar("f",4,"calm"),"#4A3570","g","f")}${tile("Man",avatar("m",4,"calm"),"#2F4A45","g","m")}
    </div>`},
+ {id:"forher",ch:CH.you,skip:()=>S.answers.g!=="m",render:()=>`
+   <h2>Second Spring is made for <span class="hl">women in midlife</span></h2>
+   <p class="sub">It's built around the changes women go through at 35-55. Spirio has programs for everyone, so you may find one of these a better fit:</p>
+   <div class="opts">${SPIRIO.map((f,i)=>`<button class="opt" onclick="goSpirio(${i})"><span class="em">${f[0]}</span><span><b>${f[1]}</b><br><small style="color:var(--muted)">${f[2]}</small></span><span style="margin-left:auto;color:var(--muted)">›</span></button>`).join("")}</div>
+   <div class="cta"><button class="btn ghost" onclick="S.answers.g='f';S.answers.forher=1;next()">I'm choosing for a woman in my life</button><button class="btn ghost" style="padding-top:0" onclick="next()">Continue with Second Spring anyway</button></div>`},
  {id:"age",ch:CH.you,render:()=>`
    <h2>What's your <span class="hl">age</span>?</h2><p class="sub">We only use it to personalize your plan</p>
    <div class="grid2">${AGES.map((a,i)=>tile(a,avatar(S.answers.g||"f",i,"calm"),["#2F4A45","#4A3570","#5A4630","#4A3046"][i],"age",a)).join("")}</div>`},
@@ -296,6 +301,8 @@ function tile(label,em,bg,key,val){return `<button class="tile" data-v="${esc(va
 function q(id,ch,title,sub,opts){return {id,ch,render:()=>`<h2>${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}<div class="opts">${opts.map(o=>`<button class="opt" data-l="${esc(o[1])}" onclick="pick('${id}','${o[2]}',this.dataset.l)"><span class="em">${o[0]}</span>${o[1]}</button>`).join("")}</div>`}}
 function qs(id,ch,title,sub,opts){return {id,ch,render:()=>`<h2>${title}</h2><p class="sub">${sub}</p><div class="opts">${opts.map(o=>`<button class="opt" data-l="${esc(o[1])}" onclick="S.source=this.dataset.l;next()"><span class="em">${o[0]}</span>${o[1]}</button>`).join("")}</div><div class="cta"><button class="btn ghost" onclick="next()">Skip</button></div>`}}
 function qm(id,ch,title,sub,opts){return {id,ch,render:()=>`<h2>${title}</h2><p class="sub">${sub}</p><div class="opts" id="ms">${opts.map((o,i)=>`<button class="opt" data-t="${o[2]}" data-l="${esc(o[1])}" data-none="${o[2]===""&&i===opts.length-1&&id==="sleep"}" onclick="tog(this)"><span class="em">${o[0]}</span>${o[1]}<span class="ck"></span></button>`).join("")}</div><div class="cta"><button class="btn" id="msb" disabled onclick="saveMulti('${id}')">Continue</button></div>`}}
+const SPIRIO=[["⚡","Energy","Recharge your energy with short daily practices"],["🐍","Kundalini","Kundalini practices for inner energy"],["✨","Manifestation","Turn intentions into daily habits"]];
+function goSpirio(i){modal(`In the live product this opens Spirio's ${SPIRIO[i][1]} quiz, so the visitor stays inside Spirio instead of leaving.`,"Prototype note",()=>{},["Got it"])}
 const AGES=["Under 35","35-44","45-54","55+"];
 /* drawn avatar: g = f/m, age 0-3 (4 = neutral for the first screen), mood calm/tired/bright */
 function avatar(g,age,mood,size){
@@ -342,7 +349,7 @@ function render(){
  if(sc.after)sc.after();
  window.scrollTo(0,0);
 }
-function next(){hist.push(idx);idx=Math.min(idx+1,SCREENS.length-1);render()}
+function next(){hist.push(idx);idx=Math.min(idx+1,SCREENS.length-1);while(SCREENS[idx].skip&&SCREENS[idx].skip())idx++;render()}
 $("#back").onclick=()=>{if(!hist.length)return;idx=hist.pop();while(SCREENS[idx].auto&&hist.length)idx=hist.pop();render()};
 function pick(k,v,label){S.answers[k]=v;if(label)S.answers[k+"_l"]=label;next()}
 function tog(el){
@@ -390,9 +397,9 @@ function build(){
   setTimeout(tick,45)};
  tick();
 }
-function modal(h,s,cb){
+function modal(h,s,cb,btns){
  const m=document.createElement("div");m.className="modal";
- m.innerHTML=`<div class="box"><p>${s}</p><h3>${h}</h3><div class="row"><button>No</button><button>Yes</button></div></div>`;
+ m.innerHTML=`<div class="box"><p>${s}</p><h3>${h}</h3><div class="row">${(btns||["No","Yes"]).map(b=>`<button>${b}</button>`).join("")}</div></div>`;
  $("#app").appendChild(m);m.querySelectorAll("button").forEach(b=>b.onclick=()=>{m.remove();cb()});
 }
 let brRun=false;
